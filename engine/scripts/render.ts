@@ -17,6 +17,7 @@ const NAMES: Record<string, string> = {
   'DisiplinYetenek-1x1': 'Disiplin_Yetenekten_Once_1x1.mp4',
   KaraAntrenman: 'NonStop_Kara_Antrenmani_9x16.mp4',
   Havuz: 'NonStop_Havuz_9x16.mp4',
+  EngellilerGunu: 'NonStop_3Aralik_Engelliler_Gunu_9x16.mp4',
 };
 
 const ids = arg('comp', 'DisiplinYetenek')!.split(',');

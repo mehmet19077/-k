@@ -6,6 +6,7 @@ import { FPS } from './engine/timing';
 import { Film } from './film/Film';
 import { filmSchema, type FilmSpec } from './film/schema';
 import disiplin from './films/disiplin.json';
+import engellilerGunu from './films/engelliler-gunu.json';
 import havuz from './films/havuz.json';
 import karaAntrenman from './films/kara-antrenman.json';
 import { composeFilm } from './story/compose';
@@ -20,6 +21,7 @@ const disiplinFilm = filmSchema.parse(disiplin);
 /** Uses photos from public/private/ (git-ignored: people's photos never go to the public repo). */
 const karaAntrenmanFilm = filmSchema.parse(karaAntrenman);
 const havuzFilm = filmSchema.parse(havuz);
+const engellilerGunuFilm = filmSchema.parse(engellilerGunu);
 
 /** Same story, written by the composer from a brief in "minimal" mode. */
 const composed = composeFilm({
@@ -75,6 +77,17 @@ export const Root: React.FC = () => (
       defaultProps={havuzFilm}
       calculateMetadata={fromSpec}
       durationInFrames={computeTimeline(havuzFilm, FPS).totalFrames}
+      fps={FPS}
+      width={FORMATS.vertical.width}
+      height={FORMATS.vertical.height}
+    />
+    <Composition
+      id="EngellilerGunu"
+      component={Film}
+      schema={filmSchema}
+      defaultProps={engellilerGunuFilm}
+      calculateMetadata={fromSpec}
+      durationInFrames={computeTimeline(engellilerGunuFilm, FPS).totalFrames}
       fps={FPS}
       width={FORMATS.vertical.width}
       height={FORMATS.vertical.height}

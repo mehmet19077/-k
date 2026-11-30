@@ -18,13 +18,15 @@ export const hookSchema = z.object({
   title: z.string(),
   /** What the light falls on: pool water or the dry-land training floor. */
   ground: z.enum(['water', 'mat']).default('water'),
+  /** Optional date line (e.g. a commemorative day), shown large in the first second. */
+  date: z.string().optional(),
 });
 
 /**
  * HOOK — darkness first. A line of light opens on the water, the glints
  * follow, then one minimal headline is cut out of the dark.
  */
-export const HookScene: React.FC<z.infer<typeof hookSchema>> = ({ kicker, title, ground }) => {
+export const HookScene: React.FC<z.infer<typeof hookSchema>> = ({ kicker, title, ground, date, accent }) => {
   const L = useLayout();
   const { t, duration, unit } = L;
   const light = interpolate(t, [0.3, 2.8], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease.camera });
@@ -67,7 +69,13 @@ export const HookScene: React.FC<z.infer<typeof hookSchema>> = ({ kicker, title,
         </DepthLayer>
         <DepthLayer z={depth.type}>
           <div style={L.at(L.margin, L.h * (L.portrait ? 0.24 : 0.16), L.measure)}>
-            <Text text={kicker} size="kicker" weight={600} tracking="whisper" color={color.mist} move="Rise" at={1.1} exit={{ at: exitAt }} upper />
+            {date ? (
+              <>
+                <Text text={date} size={92} weight={800} tracking="tight" color={color[accent ?? 'signal']} move="Reveal" at={0.3} exit={{ at: exitAt }} upper />
+                <div style={{ height: 18 * unit }} />
+              </>
+            ) : null}
+            <Text text={kicker} size={date ? 34 : 'kicker'} color={date ? color.ice : color.mist} weight={600} tracking={date ? 'wide' : 'whisper'} move="Rise" at={date ? 0.7 : 1.1} exit={{ at: exitAt }} upper />
             <div style={{ height: 34 * unit }} />
             <Text text={title} size={128} move="Reveal" split="words" stagger={0.16} at={2.0} exit={{ at: exitAt }} />
           </div>
