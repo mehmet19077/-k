@@ -1,8 +1,9 @@
 import React from 'react';
-import { Composition, type CalculateMetadataFunction } from 'remotion';
+import { Composition, Still, type CalculateMetadataFunction } from 'remotion';
 import { FORMATS, type FormatId } from './engine/formats';
 import { computeTimeline } from './engine/scene/timeline';
 import { FPS } from './engine/timing';
+import { Cover, coverSchema } from './covers/Cover';
 import { Film } from './film/Film';
 import { filmSchema, type FilmSpec } from './film/schema';
 import disiplin from './films/disiplin.json';
@@ -119,6 +120,26 @@ export const Root: React.FC = () => (
       width={FORMATS.vertical.width}
       height={FORMATS.vertical.height}
     />
+    {(['vertical', 'portrait45'] as const).map((f) => (
+      <Still
+        key={f}
+        id={f === 'vertical' ? 'Kapak-3Aralik-9x16' : 'Kapak-3Aralik-4x5'}
+        component={Cover}
+        schema={coverSchema}
+        width={1080}
+        height={f === 'vertical' ? 1920 : 1350}
+        defaultProps={{
+          image: 'private/aralik3/kapak_8.05.jpg',
+          focus: (f === 'vertical' ? [0.5, 0.42] : [0.5, 0.64]) as [number, number],
+          date: '3 Aralık',
+          kicker: 'Dünya Engelliler Günü',
+          title: 'Su, kimseyi\nayırmaz.',
+          accent: 'signal' as const,
+          logo: 'brand/logo.png',
+          wordmark: 'Non Stop · Spor Kulübü',
+        }}
+      />
+    ))}
     <Composition
       id="Composer-Minimal"
       component={Film}
