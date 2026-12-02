@@ -2,9 +2,10 @@
   "title": "3 Aralık Dünya Engelliler Günü — kulüp görüntüleri",
   "mode": "emotional",
   "style": "dark-cinematic-sports-editorial",
+  "scoreStyle": "calm",
   "music": {
     "src": "audio/engelliler-gunu-video-score.wav",
-    "volume": 0.85,
+    "volume": 0.95,
     "fadeIn": 0.2,
     "fadeOut": 0.9
   },
@@ -33,7 +34,7 @@
         {
           "src": "sfx/glint.wav",
           "at": 0.15,
-          "volume": 0.45
+          "volume": 0.35
         }
       ],
       "titleSize": 170,
@@ -62,12 +63,7 @@
         {
           "src": "sfx/whoosh.wav",
           "at": -0.1,
-          "volume": 0.5
-        },
-        {
-          "src": "sfx/hit.wav",
-          "at": 0.18,
-          "volume": 0.5
+          "volume": 0.25
         }
       ]
     },
@@ -88,7 +84,7 @@
         {
           "src": "sfx/whoosh.wav",
           "at": -0.05,
-          "volume": 0.55
+          "volume": 0.25
         }
       ]
     },
@@ -108,14 +104,14 @@
       "hit": 1.42,
       "sound": [
         {
-          "src": "sfx/riser.wav",
-          "at": -0.48,
-          "volume": 0.6
+          "src": "sfx/sub.wav",
+          "at": 1.42,
+          "volume": 0.45
         },
         {
-          "src": "sfx/impact.wav",
-          "at": 1.42,
-          "volume": 0.9
+          "src": "sfx/shimmer.wav",
+          "at": 1.45,
+          "volume": 0.2
         }
       ]
     },
@@ -141,12 +137,7 @@
         {
           "src": "sfx/whoosh.wav",
           "at": -0.1,
-          "volume": 0.5
-        },
-        {
-          "src": "sfx/hit.wav",
-          "at": 0.18,
-          "volume": 0.5
+          "volume": 0.25
         }
       ]
     },
@@ -169,14 +160,9 @@
       },
       "sound": [
         {
-          "src": "sfx/sub.wav",
-          "at": 0.2,
-          "volume": 0.6
-        },
-        {
           "src": "sfx/shimmer.wav",
           "at": 1.5,
-          "volume": 0.4
+          "volume": 0.3
         }
       ]
     }

@@ -16,7 +16,7 @@ type Scene = {
   /** Scene second of a hit: the section starts exactly there. */
   hit?: number;
 };
-export type ScoreFilm = { scenes: Scene[] };
+export type ScoreFilm = { scenes: Scene[]; scoreStyle?: 'pulse' | 'calm' };
 
 const NOTE = { D2: 73.42, F2: 87.31, A2: 110, Bb2: 116.54, C3: 130.81, D3: 146.83, F3: 174.61, Fs3: 185, A3: 220, C4: 261.63, D5: 587.33, F5: 698.46, A5: 880, C6: 1046.5 };
 
@@ -215,4 +215,101 @@ export const ambientBed = (seconds: number): Stereo => {
   water(out, 0.05);
   pings(out, 1, seconds, 1.5, 0.06, 13);
   return peakNormalize(out, -4);
+};
+
+/**
+ * Calm score: felt-piano arpeggios over a warm pad, long room, no drums.
+ * Chords move every bar; the outro section lands on the tonic and rings out.
+ */
+const PIANO_PROG: number[][] = [
+  [87.31, 130.81, 174.61, 220, 261.63, 329.63], // Fmaj7
+  [65.41, 130.81, 196, 261.63, 293.66, 392], // Cadd9
+  [73.42, 146.83, 174.61, 220, 261.63, 349.23], // Dm7
+  [58.27, 116.54, 174.61, 233.08, 293.66, 349.23], // Bbmaj7
+];
+const TONIC = [87.31, 130.81, 174.61, 220, 261.63, 349.23, 440];
+
+const pianoNote = (out: Stereo, at: number, f: number, vel: number, p: number, len = 3.2) => {
+  const n = buffer(len);
+  const lp = lowpass();
+  for (let i = 0; i < n.L.length; i++) {
+    const t = i / SR;
+    const env = Math.min(1, t / 0.008) * (0.65 * Math.exp(-t * 2.2) + 0.35 * Math.exp(-t * 0.6));
+    let y = 0;
+    const amps = [1, 0.38, 0.14, 0.07];
+    for (let h = 0; h < amps.length; h++) y += Math.sin(2 * Math.PI * f * (h + 1) * (1 + h * 0.0007) * t) * amps[h];
+    const v = lp(y, 1800 + 1400 * vel) * env * vel * 0.22;
+    const [l, r] = pan(v, p);
+    n.L[i] = l;
+    n.R[i] = r;
+  }
+  mix(out, n, at, 1);
+};
+
+export const buildCalmScore = (film: ScoreFilm, fps: number, bpm = 72): Stereo => {
+  const { entries, totalFrames } = computeTimeline(film, fps);
+  const total = totalFrames / fps;
+  const outroStart =
+    film.scenes[film.scenes.length - 1].type === 'outro' ? (entries[entries.length - 1].from + entries[entries.length - 1].transitionInFrames / 2) / fps : total;
+  const beat = 60 / bpm;
+  const bar = beat * 4;
+  const music = buffer(total + 3);
+  const r = rng(21);
+
+  // Warm pad following the same progression, crossfading every bar.
+  const padSections: Section[] = [];
+  for (let t = 0, i = 0; t < outroStart; t += bar, i++) padSections.push({ type: `p${i % 4}`, start: t, end: Math.min(outroStart, t + bar) });
+  for (const [si, s] of padSections.entries()) {
+    const chord = PIANO_PROG[si % 4].slice(0, 4);
+    const len = s.end - s.start + 1.2;
+    const tmp = buffer(len);
+    const lp = lowpass();
+    chord.forEach((f, ni) => {
+      for (const det of [-0.08, 0.09]) {
+        const ff = f * Math.pow(2, det / 12);
+        for (let i = 0; i < tmp.L.length; i++) {
+          const t = i / SR;
+          const y = (Math.sin(2 * Math.PI * ff * t) + 0.3 * Math.sin(4 * Math.PI * ff * t)) * 0.03;
+          const [l, rr] = pan(y, (ni / chord.length) * 1.2 - 0.6);
+          tmp.L[i] += l;
+          tmp.R[i] += rr;
+        }
+      }
+    });
+    for (let i = 0; i < tmp.L.length; i++) {
+      const t = i / SR;
+      const a = Math.min(1, t / 0.9) * Math.min(1, Math.max(0, (len - t) / 1.2));
+      const v = lp(tmp.L[i] + tmp.R[i], 700) * 0.5;
+      tmp.L[i] = (tmp.L[i] * 0.4 + v * 0.6) * a;
+      tmp.R[i] = (tmp.R[i] * 0.4 + v * 0.6) * a;
+    }
+    mix(music, tmp, s.start, si === 0 ? 0.7 : 1);
+  }
+
+  // Arpeggio: one note per beat, gentle velocity variation, rising contour.
+  const order = [1, 3, 2, 4, 3, 5, 4, 2];
+  let k = 0;
+  for (let t = beat * 0.5; t < outroStart - beat * 0.5; t += beat, k++) {
+    const chord = PIANO_PROG[Math.floor(t / bar) % 4];
+    const f = chord[order[k % order.length]];
+    const bass = k % 4 === 0;
+    pianoNote(music, t, f, 0.55 + r() * 0.25, -0.4 + r() * 0.8);
+    if (bass) pianoNote(music, t, chord[0], 0.45, 0, 4);
+  }
+
+  // Outro: the tonic chord, softly rolled, left to ring.
+  TONIC.forEach((f, i) => pianoNote(music, outroStart + i * 0.07, f, 0.6 - i * 0.04, -0.5 + i * 0.16, 5));
+
+  const out = buffer(total);
+  mix(out, music, 0, 1);
+  mix(out, reverb(music, 1.5, 0.35, 0), 0, 0.55);
+  water(out, 0.025);
+  // Gentle fade on the last second so the ring-out never clips at the cut.
+  const fadeFrom = Math.round((total - 1) * SR);
+  for (let i = fadeFrom; i < out.L.length; i++) {
+    const g = 1 - (i - fadeFrom) / (out.L.length - fadeFrom);
+    out.L[i] *= g;
+    out.R[i] *= g;
+  }
+  return peakNormalize(out, -3);
 };

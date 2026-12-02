@@ -83,6 +83,7 @@ export const composeFilm = (brief: Brief): FilmSpec => {
     title: brief.title,
     mode: brief.mode,
     style: 'dark-cinematic',
+    scoreStyle: 'calm',
     music: { src: 'audio/ambient-bed.wav', volume: 0.8, fadeIn: 0.5, fadeOut: 1.2 },
     finish: { grain: mode.grain, vignette: mode.vignette },
     scenes,

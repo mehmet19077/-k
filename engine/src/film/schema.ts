@@ -18,6 +18,8 @@ export const filmSchema = z.object({
   /** Story mode — drives pacing and transition choice in the story composer. */
   mode: z.enum(storyModes),
   style: z.string(),
+  /** Music generator: pulse (rhythmic, hits) or calm (piano and pad, no drums). */
+  scoreStyle: z.enum(['pulse', 'calm']).default('pulse'),
   music: z
     .object({
       src: z.string(),

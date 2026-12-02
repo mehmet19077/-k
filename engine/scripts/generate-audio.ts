@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { writeWav } from './audio/dsp.ts';
 import * as sfx from './audio/sfx.ts';
-import { ambientBed, buildScore, type ScoreFilm } from './audio/score.ts';
+import { ambientBed, buildCalmScore, buildScore, type ScoreFilm } from './audio/score.ts';
 
 const FPS = 30;
 const root = join(import.meta.dirname, '..');
@@ -41,7 +41,7 @@ const films: Record<string, string> = {
 };
 for (const [name, file] of Object.entries(films)) {
   const film = JSON.parse(readFileSync(join(root, file), 'utf8')) as ScoreFilm;
-  writeWav(out(`audio/${name}.wav`), buildScore(film, FPS));
+  writeWav(out(`audio/${name}.wav`), film.scoreStyle === 'calm' ? buildCalmScore(film, FPS) : buildScore(film, FPS));
   console.log(`audio/${name}.wav`);
 }
 
