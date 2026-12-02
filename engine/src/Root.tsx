@@ -7,6 +7,7 @@ import { Film } from './film/Film';
 import { filmSchema, type FilmSpec } from './film/schema';
 import disiplin from './films/disiplin.json';
 import engellilerGunu from './films/engelliler-gunu.json';
+import engellilerGunuVideo from './films/engelliler-gunu-video.json';
 import havuz from './films/havuz.json';
 import karaAntrenman from './films/kara-antrenman.json';
 import { composeFilm } from './story/compose';
@@ -22,6 +23,8 @@ const disiplinFilm = filmSchema.parse(disiplin);
 const karaAntrenmanFilm = filmSchema.parse(karaAntrenman);
 const havuzFilm = filmSchema.parse(havuz);
 const engellilerGunuFilm = filmSchema.parse(engellilerGunu);
+/** Club footage from public/private/ (git-ignored). */
+const engellilerGunuVideoFilm = filmSchema.parse(engellilerGunuVideo);
 
 /** Same story, written by the composer from a brief in "minimal" mode. */
 const composed = composeFilm({
@@ -88,6 +91,17 @@ export const Root: React.FC = () => (
       defaultProps={engellilerGunuFilm}
       calculateMetadata={fromSpec}
       durationInFrames={computeTimeline(engellilerGunuFilm, FPS).totalFrames}
+      fps={FPS}
+      width={FORMATS.vertical.width}
+      height={FORMATS.vertical.height}
+    />
+    <Composition
+      id="EngellilerGunuVideo"
+      component={Film}
+      schema={filmSchema}
+      defaultProps={engellilerGunuVideoFilm}
+      calculateMetadata={fromSpec}
+      durationInFrames={computeTimeline(engellilerGunuVideoFilm, FPS).totalFrames}
       fps={FPS}
       width={FORMATS.vertical.width}
       height={FORMATS.vertical.height}

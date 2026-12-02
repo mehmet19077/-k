@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { addCamera, cameraAt, impactShake } from '../engine/camera/camera';
 import { Flash } from '../engine/fx/Flash';
 import { ease } from '../engine/motion/easing';
-import { sceneBase } from '../engine/scene/schema';
+import { colorToken, sceneBase } from '../engine/scene/schema';
 import { useLayout } from '../engine/scene/layout';
 import { Text } from '../engine/type/Text';
 import { color } from '../engine/tokens';
@@ -26,6 +26,10 @@ export const videoSchema = z.object({
   title: z.string().optional(),
   titlePosition: z.enum(['top', 'bottom']).default('bottom'),
   titleAt: z.number().default(0.5),
+  titleSize: z.number().default(104),
+  kickerSize: z.number().optional(),
+  /** Colour token for the title (default ice). */
+  titleColor: colorToken.optional(),
   /** Seconds of fade from black at the start (first scene). */
   fadeIn: z.number().default(0),
   /** Scene second of a physical hit (entry, contact): flash, shake, impact word. */
@@ -46,6 +50,9 @@ export const VideoScene: React.FC<z.infer<typeof videoSchema>> = ({
   title,
   titlePosition,
   titleAt,
+  titleSize,
+  kickerSize,
+  titleColor,
   fadeIn,
   hit,
   hitWord,
@@ -87,7 +94,15 @@ export const VideoScene: React.FC<z.infer<typeof videoSchema>> = ({
       ) : null}
       {title ? (
         <div style={L.at(L.margin, top ? h * 0.1 : h * 0.72, w - L.margin * 2)}>
-          <Headline kicker={kicker} title={title} at={titleAt} exitAt={exitAt} size={104} />
+          <Headline
+            kicker={kicker}
+            title={title}
+            at={titleAt}
+            exitAt={exitAt}
+            size={titleSize}
+            kickerSize={kickerSize}
+            titleColor={titleColor ? color[titleColor] : undefined}
+          />
         </div>
       ) : null}
       {hit !== undefined && hitWord ? (

@@ -1,0 +1,184 @@
+{
+  "title": "3 Aralık Dünya Engelliler Günü — kulüp görüntüleri",
+  "mode": "emotional",
+  "style": "dark-cinematic-sports-editorial",
+  "music": {
+    "src": "audio/engelliler-gunu-video-score.wav",
+    "volume": 0.85,
+    "fadeIn": 0.2,
+    "fadeOut": 0.9
+  },
+  "finish": {
+    "grain": 0.06,
+    "vignette": 0.55
+  },
+  "scenes": [
+    {
+      "id": "acilis",
+      "type": "video",
+      "score": "hook",
+      "duration": 2.4,
+      "src": "private/aralik3/IMG_3751.mp4",
+      "from": 5.0,
+      "fadeIn": 0.3,
+      "kicker": "Dünya Engelliler Günü",
+      "title": "3 Aralık",
+      "titlePosition": "top",
+      "titleAt": 0.2,
+      "voice": {
+        "text": "Üç Aralık, Dünya Engelliler Günü.",
+        "at": 0.2
+      },
+      "sound": [
+        {
+          "src": "sfx/glint.wav",
+          "at": 0.15,
+          "volume": 0.45
+        }
+      ],
+      "titleSize": 170,
+      "titleColor": "signal",
+      "kickerSize": 38
+    },
+    {
+      "id": "hazirlik",
+      "type": "video",
+      "score": "movement",
+      "duration": 3.0,
+      "transition": {
+        "type": "zoom",
+        "duration": 0.4
+      },
+      "src": "private/aralik3/IMG_3745.mp4",
+      "from": 4.3,
+      "title": "Su, kimseyi\nayırmaz.",
+      "titlePosition": "bottom",
+      "titleAt": 0.4,
+      "voice": {
+        "text": "Su, kimseyi ayırmaz.",
+        "at": 0.4
+      },
+      "sound": [
+        {
+          "src": "sfx/whoosh.wav",
+          "at": -0.1,
+          "volume": 0.5
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 0.18,
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "id": "eller",
+      "type": "video",
+      "score": "editorial",
+      "duration": 1.8,
+      "transition": {
+        "type": "whip",
+        "duration": 0.3,
+        "direction": "up"
+      },
+      "src": "private/aralik3/IMG_3747.mp4",
+      "from": 0.0,
+      "push": 1.12,
+      "sound": [
+        {
+          "src": "sfx/whoosh.wav",
+          "at": -0.05,
+          "volume": 0.55
+        }
+      ]
+    },
+    {
+      "id": "dalis",
+      "type": "video",
+      "score": "impact",
+      "duration": 2.8,
+      "transition": {
+        "type": "cut",
+        "duration": 0
+      },
+      "src": "private/aralik3/IMG_3746.mp4",
+      "from": 7.5,
+      "rate": 0.6,
+      "push": 1.06,
+      "hit": 1.42,
+      "sound": [
+        {
+          "src": "sfx/riser.wav",
+          "at": -0.48,
+          "volume": 0.6
+        },
+        {
+          "src": "sfx/impact.wav",
+          "at": 1.42,
+          "volume": 0.9
+        }
+      ]
+    },
+    {
+      "id": "kulvar",
+      "type": "video",
+      "score": "statement",
+      "duration": 2.7,
+      "transition": {
+        "type": "zoom",
+        "duration": 0.4
+      },
+      "src": "private/aralik3/IMG_3744.mp4",
+      "from": 3.0,
+      "title": "Herkes için\naynı kulvar.",
+      "titlePosition": "bottom",
+      "titleAt": 0.4,
+      "voice": {
+        "text": "Herkes için, aynı kulvar.",
+        "at": 0.4
+      },
+      "sound": [
+        {
+          "src": "sfx/whoosh.wav",
+          "at": -0.1,
+          "volume": 0.5
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 0.18,
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "duration": 4.1,
+      "transition": {
+        "type": "leak",
+        "duration": 0.7
+      },
+      "logo": "brand/logo.png",
+      "logoSize": 540,
+      "wordmark": "Non Stop · Spor Kulübü",
+      "tagline": "Birlikte. Durmadan.",
+      "fadeOut": 0.7,
+      "voice": {
+        "text": "Non Stop Spor Kulübü. Birlikte, durmadan.",
+        "at": 0.6
+      },
+      "sound": [
+        {
+          "src": "sfx/sub.wav",
+          "at": 0.2,
+          "volume": 0.6
+        },
+        {
+          "src": "sfx/shimmer.wav",
+          "at": 1.5,
+          "volume": 0.4
+        }
+      ]
+    }
+  ]
+}
