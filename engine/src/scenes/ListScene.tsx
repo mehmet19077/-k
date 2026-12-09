@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { addCamera, cameraAt, impactShake } from '../engine/camera/camera';
 import { DepthLayer, Stage } from '../engine/camera/Stage';
 import { MatFloor } from '../engine/fx/MatFloor';
+import { WaterGlints } from '../engine/fx/WaterGlints';
 import { ease } from '../engine/motion/easing';
 import { sceneBase } from '../engine/scene/schema';
 import { useLayout } from '../engine/scene/layout';
@@ -20,6 +21,10 @@ export const listSchema = z.object({
   beat: z.number().default(0.55),
   /** Explicit item times (e.g. word onsets of a voice-over); overrides start/beat. */
   times: z.array(z.number()).optional(),
+  /** Item label size in layout units. */
+  size: z.number().default(104),
+  /** Background: dry-land mats or pool water. */
+  ground: z.enum(['mat', 'water']).default('mat'),
 });
 
 /**
@@ -27,7 +32,7 @@ export const listSchema = z.object({
  * outlined index, the label hitting in with a micro camera kick, and a
  * rule that draws under it. Built for drills, steps, features.
  */
-export const ListScene: React.FC<z.infer<typeof listSchema>> = ({ kicker, items, start, beat, times, accent }) => {
+export const ListScene: React.FC<z.infer<typeof listSchema>> = ({ kicker, items, start, beat, times, size, ground, accent }) => {
   const L = useLayout();
   const { t, duration, unit } = L;
   const accentColor = color[accent ?? 'signal'];
@@ -41,7 +46,11 @@ export const ListScene: React.FC<z.infer<typeof listSchema>> = ({ kicker, items,
     <AbsoluteFill style={{ background: color.void }}>
       <Stage cam={kick}>
         <DepthLayer z={depth.back}>
-          <MatFloor z={2 + t * 1.6} horizon={0.46} light={0.8} />
+          {ground === 'mat' ? (
+            <MatFloor z={2 + t * 1.6} horizon={0.46} light={0.8} />
+          ) : (
+            <WaterGlints intensity={0.55} horizon={0.66} spread={0.9} speed={1.2} seed="list" />
+          )}
         </DepthLayer>
         <DepthLayer z={depth.type}>
           <div style={L.at(L.margin, L.h * (L.portrait ? 0.16 : 0.1), L.measure)}>
@@ -65,7 +74,7 @@ export const ListScene: React.FC<z.infer<typeof listSchema>> = ({ kicker, items,
                   >
                     {String(i + 1).padStart(2, '0')}
                   </div>
-                  <Text text={item} size={104} move="Impact" at={at} tracking="tight" />
+                  <Text text={item} size={size} move="Impact" at={at} tracking="tight" />
                   <div
                     style={{
                       position: 'absolute',

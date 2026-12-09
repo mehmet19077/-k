@@ -3,6 +3,7 @@ import { Composition, Still, type CalculateMetadataFunction } from 'remotion';
 import { FORMATS, type FormatId } from './engine/formats';
 import { computeTimeline } from './engine/scene/timeline';
 import { FPS } from './engine/timing';
+import { Campaign, campaignSchema } from './covers/Campaign';
 import { Cover, coverSchema } from './covers/Cover';
 import { Film } from './film/Film';
 import { filmSchema, type FilmSpec } from './film/schema';
@@ -11,6 +12,7 @@ import engellilerGunu from './films/engelliler-gunu.json';
 import engellilerGunu30 from './films/engelliler-gunu-30.json';
 import engellilerGunuVideo from './films/engelliler-gunu-video.json';
 import havuz from './films/havuz.json';
+import kampanyaFilmJson from './films/kampanya-arkadasini-getir.json';
 import karaAntrenman from './films/kara-antrenman.json';
 import { composeFilm } from './story/compose';
 
@@ -24,6 +26,7 @@ const disiplinFilm = filmSchema.parse(disiplin);
 /** Uses photos from public/private/ (git-ignored: people's photos never go to the public repo). */
 const karaAntrenmanFilm = filmSchema.parse(karaAntrenman);
 const havuzFilm = filmSchema.parse(havuz);
+const kampanyaFilm = filmSchema.parse(kampanyaFilmJson);
 const engellilerGunuFilm = filmSchema.parse(engellilerGunu);
 /** Club footage from public/private/ (git-ignored). */
 const engellilerGunuVideoFilm = filmSchema.parse(engellilerGunuVideo);
@@ -42,6 +45,23 @@ const composed = composeFilm({
     ending: { wordmark: 'Non Stop · Spor Kulübü', tagline: 'Her gün. Durmadan.' },
   },
 });
+
+/** "Arkadaşını Getir" campaign copy: only confirmed facts (no end date / contacts yet). */
+const kampanya = {
+  badge: 'Yeni kampanya',
+  headline: 'Arkadaşını getir,\nikiniz de kazanın',
+  value: '%15',
+  subline: 'indirim',
+  date: "9 Aralık'tan itibaren",
+  terms: [
+    'Arkadaşın kayıt olunca hem sen hem o üyelikte %15 indirim kazanırsınız.',
+    'Arkadaşın daha önce kulübümüze üye olmamış olmalı.',
+    'Diğer kampanyalarla birleştirilmez. Detaylar resepsiyonda.',
+  ],
+  logo: 'brand/logo.png',
+  wordmark: 'Non Stop · Spor Kulübü',
+  tagline: 'Birlikte. Durmadan.',
+};
 
 const variants: { id: string; format: FormatId }[] = [
   { id: 'DisiplinYetenek', format: 'vertical' },
@@ -140,6 +160,26 @@ export const Root: React.FC = () => (
         }}
       />
     ))}
+    {(
+      [
+        ['Kampanya-Gonderi-4x5', 1080, 1350],
+        ['Kampanya-Hikaye-9x16', 1080, 1920],
+        ['Kampanya-Afis-A3', 3508, 4961],
+      ] as const
+    ).map(([id, width, height]) => (
+      <Still key={id} id={id} component={Campaign} schema={campaignSchema} width={width} height={height} defaultProps={kampanya} />
+    ))}
+    <Composition
+      id="Kampanya-Reels"
+      component={Film}
+      schema={filmSchema}
+      defaultProps={kampanyaFilm}
+      calculateMetadata={fromSpec}
+      durationInFrames={computeTimeline(kampanyaFilm, FPS).totalFrames}
+      fps={FPS}
+      width={FORMATS.vertical.width}
+      height={FORMATS.vertical.height}
+    />
     <Composition
       id="Composer-Minimal"
       component={Film}

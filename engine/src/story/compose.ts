@@ -44,7 +44,7 @@ const toScene = (beat: Beat, brief: Brief, duration: number): SceneSpec | null =
     case 'hook':
       return { ...base, type: 'hook', ground: 'water', ...c.hook };
     case 'development':
-      return c.development ? { ...base, type: 'movement', speed: 3.2, ...c.development } : null;
+      return c.development ? { ...base, type: 'movement', speed: 3.2, trails: false, ...c.development } : null;
     case 'problem':
       return c.problem ? { ...base, type: 'editorial', breakAt: duration * 0.58, ...c.problem } : null;
     case 'impact':

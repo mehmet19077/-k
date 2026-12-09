@@ -5,6 +5,7 @@ import { addCamera, cameraAt, shake } from '../engine/camera/camera';
 import { DepthLayer, Stage } from '../engine/camera/Stage';
 import { CausticField } from '../engine/fx/CausticField';
 import { LaneRopes } from '../engine/fx/LaneRopes';
+import { LaneTrails } from '../engine/fx/LaneTrails';
 import { Particles } from '../engine/fx/Particles';
 import { WaterGlints } from '../engine/fx/WaterGlints';
 import { ease } from '../engine/motion/easing';
@@ -22,6 +23,8 @@ export const movementSchema = z.object({
   numeral: z.string().optional(),
   /** Camera speed in metres per second. */
   speed: z.number().default(3.2),
+  /** Two light trails (signal red, pulse blue) drawn down the centre lanes. */
+  trails: z.boolean().default(false),
 });
 
 /**
@@ -29,7 +32,7 @@ export const movementSchema = z.object({
  * caustic floor, water light, lane ropes, suspended particles) move at
  * their own parallax rate; the front plane is out of focus.
  */
-export const MovementScene: React.FC<z.infer<typeof movementSchema>> = ({ kicker, lines, numeral, speed }) => {
+export const MovementScene: React.FC<z.infer<typeof movementSchema>> = ({ kicker, lines, numeral, speed, trails }) => {
   const L = useLayout();
   const { t, duration, unit } = L;
   const horizon = 0.36;
@@ -83,6 +86,17 @@ export const MovementScene: React.FC<z.infer<typeof movementSchema>> = ({ kicker
         <DepthLayer z={depth.mid}>
           <WaterGlints intensity={0.55 * fadeIn} horizon={horizon} spread={1.2} speed={1.2} seed="lane" />
           <LaneRopes z={t * speed} horizon={horizon} opacity={fadeIn} />
+          {trails ? (
+            <LaneTrails
+              horizon={horizon}
+              width={0.16}
+              progress={interpolate(t, [0.2, 2.2], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease.arrive })}
+              trails={[
+                { x: -0.62, rgb: '214,50,40' },
+                { x: 0.62, rgb: '47,111,214' },
+              ]}
+            />
+          ) : null}
         </DepthLayer>
         <DepthLayer z={depth.type}>
           <div style={L.at(L.margin + 30, L.h * (L.portrait ? 0.6 : 0.52), L.measure - 30)}>

@@ -19,6 +19,9 @@ export const impactSchema = z.object({
   kicker: z.string(),
   /** Scene second of the hit (sync point for the impact sound). */
   hit: z.number().default(0),
+  /** Word size override in layout units (default fits the frame width). */
+  size: z.number().optional(),
+  kickerSize: z.number().optional(),
 });
 
 /**
@@ -26,7 +29,7 @@ export const impactSchema = z.object({
  * split that resolves in a third of a second, a spray of water, then a
  * controlled hold with a light sweep. Fast, never chaotic.
  */
-export const ImpactScene: React.FC<z.infer<typeof impactSchema>> = ({ word, kicker, hit, accent }) => {
+export const ImpactScene: React.FC<z.infer<typeof impactSchema>> = ({ word, kicker, hit, accent, size: sizeOverride, kickerSize }) => {
   const L = useLayout();
   const { t, duration, unit, w } = L;
   const accentColor = color[accent ?? 'signal'];
@@ -37,7 +40,7 @@ export const ImpactScene: React.FC<z.infer<typeof impactSchema>> = ({ word, kick
   const chroma = t < hit ? 0 : 9 * Math.exp(-(t - hit) * 7);
   const bar = interpolate(t, [hit + 0.22, hit + 0.75], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease.wipe });
   const glow = interpolate(t, [hit, hit + 0.15, hit + 1.6], [0, 1, 0.45], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const size = Math.min(176, ((w - L.margin * 2) / (word.length * 0.64)));
+  const size = sizeOverride ?? Math.min(176, (w - L.margin * 2) / (word.length * 0.64));
   return (
     <AbsoluteFill style={{ background: color.void }}>
       <Stage cam={cam}>
@@ -64,7 +67,7 @@ export const ImpactScene: React.FC<z.infer<typeof impactSchema>> = ({ word, kick
               }}
             />
             <div style={{ height: 48 * unit }} />
-            <Text text={kicker} size="kicker" weight={700} tracking="whisper" color={color.ice} move="Rise" at={hit + 1.3} align="center" upper />
+            <Text text={kicker} size={kickerSize ?? 'kicker'} weight={700} tracking="whisper" color={color.ice} move="Rise" at={hit + 1.3} align="center" upper />
           </AbsoluteFill>
         </DepthLayer>
         <DepthLayer z={depth.front}>

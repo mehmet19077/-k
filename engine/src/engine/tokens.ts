@@ -19,6 +19,7 @@ export const color = {
   /** Brand accents — used sparingly, one per shot. */
   signal: '#d63228', // brand red: impact, discipline
   pulse: '#2f6fd6', // brand blue: flow, water
+  sky: '#8fb6f0', // brand light blue: secondary type on dark
   gold: '#f6b928',
 } as const;
 

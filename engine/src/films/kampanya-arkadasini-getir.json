@@ -1,0 +1,175 @@
+{
+  "title": "Kampanya — Arkadaşını Getir, İkiniz de %15 İndirim Kazanın",
+  "mode": "energetic",
+  "style": "dark-cinematic-sports-editorial",
+  "scoreStyle": "pulse",
+  "music": {
+    "src": "audio/kampanya-score.wav",
+    "volume": 0.85,
+    "fadeIn": 0.2,
+    "fadeOut": 0.9
+  },
+  "finish": {
+    "grain": 0.06,
+    "vignette": 0.55
+  },
+  "scenes": [
+    {
+      "id": "kanca",
+      "type": "movement",
+      "duration": 3.4,
+      "kicker": "9 Aralık'tan itibaren",
+      "lines": [
+        "Antrenman,",
+        "iki kişiyle",
+        "daha güzel."
+      ],
+      "speed": 3.6,
+      "trails": true,
+      "voice": {
+        "text": "Antrenman, iki kişiyle daha güzel.",
+        "at": 0.4
+      },
+      "sound": [
+        {
+          "src": "sfx/glint.wav",
+          "at": 0.2,
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "id": "indirim",
+      "type": "impact",
+      "duration": 3.2,
+      "transition": {
+        "type": "zoom",
+        "duration": 0.4
+      },
+      "word": "%15",
+      "kicker": "İkiniz de kazanın",
+      "hit": 0.2,
+      "accent": "signal",
+      "voice": {
+        "text": "İkiniz de yüzde on beş indirim kazanın.",
+        "at": 1.2
+      },
+      "sound": [
+        {
+          "src": "sfx/whoosh.wav",
+          "at": -0.1,
+          "volume": 0.5
+        },
+        {
+          "src": "sfx/impact.wav",
+          "at": 0.2,
+          "volume": 0.9
+        },
+        {
+          "src": "sfx/shimmer.wav",
+          "at": 1.35,
+          "volume": 0.3
+        }
+      ],
+      "size": 330,
+      "kickerSize": 40
+    },
+    {
+      "id": "nasil",
+      "type": "list",
+      "duration": 3.6,
+      "transition": {
+        "type": "whip",
+        "duration": 0.35,
+        "direction": "up"
+      },
+      "kicker": "Nasıl çalışır?",
+      "items": [
+        "Arkadaşını getir",
+        "Kayıt olsun",
+        "İkiniz kazanın"
+      ],
+      "start": 0.5,
+      "beat": 0.6,
+      "size": 84,
+      "accent": "signal",
+      "voice": {
+        "text": "Arkadaşını getir. Kayıt olsun. İkiniz kazanın.",
+        "at": 0.45
+      },
+      "sound": [
+        {
+          "src": "sfx/whoosh.wav",
+          "at": -0.05,
+          "volume": 0.55
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 0.5,
+          "volume": 0.8
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 1.1,
+          "volume": 0.8
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 1.7,
+          "volume": 0.9
+        }
+      ],
+      "ground": "water"
+    },
+    {
+      "id": "kulvar",
+      "type": "statement",
+      "duration": 2.85,
+      "transition": {
+        "type": "dissolve",
+        "duration": 0.6
+      },
+      "lines": [
+        "Aynı kulvarda,",
+        "aynı hedefe."
+      ],
+      "emphasis": 1,
+      "start": 0.35,
+      "accent": "signal",
+      "voice": {
+        "text": "Aynı kulvarda, aynı hedefe.",
+        "at": 0.35
+      }
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "duration": 4.0,
+      "transition": {
+        "type": "leak",
+        "duration": 0.7
+      },
+      "logo": "brand/logo.png",
+      "logoSize": 520,
+      "wordmark": "Non Stop · Spor Kulübü",
+      "tagline": "Detaylar resepsiyonda.",
+      "fadeOut": 0.7,
+      "voice": {
+        "text": "Detaylar resepsiyonda. Non Stop Spor Kulübü.",
+        "at": 0.7
+      },
+      "sound": [
+        {
+          "src": "sfx/sub.wav",
+          "at": 0.2,
+          "volume": 0.6
+        },
+        {
+          "src": "sfx/shimmer.wav",
+          "at": 1.5,
+          "volume": 0.4
+        }
+      ]
+    }
+  ]
+}
