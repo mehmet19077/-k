@@ -3,9 +3,11 @@
  * (H.264 CRF 20 / x264 slow, AAC 320k, yuv420p), masters the audio to
  * -14 LUFS integrated / -1.5 dBTP (two-pass loudnorm, video copied
  * untouched) and verifies the output with ffprobe.
- *   node scripts/render.ts --comp=DisiplinYetenek[,DisiplinYetenek-16x9] [--out=out]
+ *   node scripts/render.ts --comp=DisiplinYetenek[,DisiplinYetenek-16x9] [--out=out] [--props=file.json]
+ * --props replaces the composition's props (e.g. a private film copy with contact details).
  */
 import { execFileSync, spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderMedia, selectComposition } from '@remotion/renderer';
@@ -25,16 +27,19 @@ const NAMES: Record<string, string> = {
 
 const ids = arg('comp', 'DisiplinYetenek')!.split(',');
 const outDir = join(root, arg('out', 'out')!);
+const propsFile = arg('props');
+const inputProps = propsFile ? JSON.parse(readFileSync(join(root, propsFile), 'utf8')) : undefined;
 const serveUrl = await bundleProject();
 
 for (const id of ids) {
-  const composition = await selectComposition({ serveUrl, id, browserExecutable });
+  const composition = await selectComposition({ serveUrl, id, browserExecutable, inputProps });
   const outputLocation = join(outDir, NAMES[id] ?? `${id}.mp4`);
   const started = Date.now();
   let last = -1;
   await renderMedia({
     serveUrl,
     composition,
+    inputProps,
     codec: 'h264',
     crf: 20,
     x264Preset: 'slow',

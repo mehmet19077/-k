@@ -52,7 +52,7 @@ const kampanya = {
   headline: 'Arkadaşını getir,\nikiniz de kazanın',
   value: '%15',
   subline: 'indirim',
-  date: "9 Aralık'tan itibaren",
+  date: '10 Aralık – 1 Şubat',
   terms: [
     'Arkadaşın kayıt olunca hem sen hem o üyelikte %15 indirim kazanırsınız.',
     'Arkadaşın daha önce kulübümüze üye olmamış olmalı.',

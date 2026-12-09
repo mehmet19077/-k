@@ -20,6 +20,8 @@ export const campaignSchema = z.object({
   logo: z.string(),
   wordmark: z.string(),
   tagline: z.string(),
+  /** Contact line (name / phone). Pass at render time; never hard-code personal data in the repo. */
+  contact: z.string().optional(),
 });
 
 /**
@@ -27,7 +29,7 @@ export const campaignSchema = z.object({
  * down two lanes — two people, side by side — and one big number.
  * Static; laid out in layout units so it renders sharp at print size.
  */
-export const Campaign: React.FC<z.infer<typeof campaignSchema>> = ({ badge, headline, value, subline, date, terms, logo, wordmark, tagline }) => {
+export const Campaign: React.FC<z.infer<typeof campaignSchema>> = ({ badge, headline, value, subline, date, terms, logo, wordmark, tagline, contact }) => {
   const L = useLayout();
   const { unit, w, h } = L;
   const ratio = h / w;
@@ -102,7 +104,10 @@ export const Campaign: React.FC<z.infer<typeof campaignSchema>> = ({ badge, head
             · {t}
           </div>
         ))}
-        <div style={{ ...base, fontWeight: 700, fontSize: u(30), letterSpacing: '0.16em', color: color.sky, marginTop: u(26) }}>
+        {contact ? (
+          <div style={{ ...base, fontWeight: 700, fontSize: u(tall || print ? 36 : 32), marginTop: u(22), color: color.ice }}>{contact}</div>
+        ) : null}
+        <div style={{ ...base, fontWeight: 700, fontSize: u(30), letterSpacing: '0.16em', color: color.sky, marginTop: u(contact ? 16 : 26) }}>
           {tagline.toLocaleUpperCase('tr-TR')}
         </div>
       </div>
