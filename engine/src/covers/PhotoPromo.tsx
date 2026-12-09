@@ -18,6 +18,10 @@ export const photoPromoSchema = z.object({
   /** Phone for the CTA. Pass at render time from a git-ignored props file. */
   phone: z.string().optional(),
   logo: z.string(),
+  /** Fraction of the canvas height the photo fills from the top (1 = full bleed). */
+  photoHeight: z.number().min(0.4).max(1).default(1),
+  headlinePosition: z.enum(['top', 'bottom']).default('top'),
+  headlineSize: z.number().optional(),
 });
 
 /** Generic chat-bubble phone icon (not a third-party logo). */
@@ -36,18 +40,19 @@ const ChatPhone: React.FC<{ size: number }> = ({ size }) => (
  * blue grade, a two-line serif headline with the second line in a navy
  * highlight box, a slim contact band and the club badge at the foot.
  */
-export const PhotoPromo: React.FC<z.infer<typeof photoPromoSchema>> = ({ image, focus, line1, line2, heart, ctaLabel, phone, logo }) => {
+export const PhotoPromo: React.FC<z.infer<typeof photoPromoSchema>> = ({ image, focus, line1, line2, heart, ctaLabel, phone, logo, photoHeight, headlinePosition, headlineSize }) => {
   const L = useLayout();
   const { unit, h } = L;
   const u = (n: number) => n * unit;
   const tall = h / L.w > 1.6;
   const serif: React.CSSProperties = { fontFamily: font.serif, fontWeight: 800, color: '#fff', lineHeight: 1.05, letterSpacing: '-0.01em' };
-  const headSize = tall ? 116 : 104;
+  const headSize = headlineSize ?? (tall ? 116 : 104);
+  const photoPx = h * photoHeight;
   return (
     <AbsoluteFill style={{ background: color.deep }}>
       <Img
         src={staticFile(image)}
-        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${focus[0] * 100}% ${focus[1] * 100}%`, filter: 'saturate(1.05) contrast(1.05) brightness(1.08)' }}
+        style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: u(photoPx), objectFit: 'cover', objectPosition: `${focus[0] * 100}% ${focus[1] * 100}%`, filter: 'saturate(1.05) contrast(1.05) brightness(1.08)' }}
       />
       {/* Brand-blue grade: unify the colours, then deepen toward the foot. */}
       <AbsoluteFill style={{ background: color.pulse, mixBlendMode: 'color', opacity: 0.24 }} />
@@ -58,8 +63,26 @@ export const PhotoPromo: React.FC<z.infer<typeof photoPromoSchema>> = ({ image, 
         }}
       />
 
+      {photoHeight < 1 ? (
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: u(photoPx - 220),
+            bottom: 0,
+            background: `linear-gradient(180deg, rgba(11,26,61,0) 0%, rgba(11,26,61,0.75) 40%, ${color.deep} 62%, ${color.deep} 100%)`,
+          }}
+        />
+      ) : null}
       {/* Headline */}
-      <div style={{ position: 'absolute', left: u(L.margin), top: u(tall ? 230 : 120) }}>
+      <div
+        style={{
+          position: 'absolute',
+          left: u(L.margin),
+          ...(headlinePosition === 'top' ? { top: u(tall ? 230 : 120) } : { top: u(photoPx - headSize * 2.55 - 30) }),
+        }}
+      >
         <div style={{ ...serif, fontSize: u(headSize), textShadow: `0 ${u(4)}px ${u(18)}px rgba(0,0,0,0.45)` }}>{line1}</div>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: u(18), marginTop: u(12), background: color.deep, padding: `${u(6)}px ${u(24)}px ${u(14)}px` }}>
           <span style={{ ...serif, fontSize: u(headSize) }}>{line2}</span>

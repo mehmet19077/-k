@@ -225,9 +225,30 @@ export const Root: React.FC = () => (
           heart: true,
           ctaLabel: 'Detaylı bilgi ve kayıt için;',
           logo: 'brand/logo.png',
+          photoHeight: 1,
+          headlinePosition: 'top' as const,
         }}
       />
     ))}
+    <Still
+      id="Promo-Gulusler-4x5"
+      component={PhotoPromo}
+      schema={photoPromoSchema}
+      width={1080}
+      height={1350}
+      defaultProps={{
+        image: 'private/slogan/havuz_selfie.jpg',
+        focus: [0.53, 0.5] as [number, number],
+        line1: 'Her kulaçta',
+        line2: 'kocaman gülüşler',
+        heart: true,
+        ctaLabel: 'Detaylı bilgi ve kayıt için;',
+        logo: 'brand/logo.png',
+        photoHeight: 0.8,
+        headlinePosition: 'bottom' as const,
+        headlineSize: 88,
+      }}
+    />
     <Composition
       id="Composer-Minimal"
       component={Film}
