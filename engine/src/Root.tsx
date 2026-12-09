@@ -5,6 +5,7 @@ import { computeTimeline } from './engine/scene/timeline';
 import { FPS } from './engine/timing';
 import { Campaign, campaignSchema } from './covers/Campaign';
 import { Cover, coverSchema } from './covers/Cover';
+import { PhotoPromo, photoPromoSchema } from './covers/PhotoPromo';
 import { SloganPoster, sloganPosterSchema } from './covers/SloganPoster';
 import { Film } from './film/Film';
 import { filmSchema, type FilmSpec } from './film/schema';
@@ -199,6 +200,30 @@ export const Root: React.FC = () => (
           focus: [focus[0], focus[1]] as [number, number],
           line1: 'Mutluyuz çünkü',
           line2: "Non Stop'luyuz",
+          logo: 'brand/logo.png',
+        }}
+      />
+    ))}
+    {(
+      [
+        ['Promo-Mutluyuz-4x5', 1350, [0.45, 0.55]],
+        ['Promo-Mutluyuz-9x16', 1920, [0.42, 0.5]],
+      ] as const
+    ).map(([id, height, focus]) => (
+      <Still
+        key={id}
+        id={id}
+        component={PhotoPromo}
+        schema={photoPromoSchema}
+        width={1080}
+        height={height}
+        defaultProps={{
+          image: 'private/slogan/havuz_cocuklar.jpg',
+          focus: [focus[0], focus[1]] as [number, number],
+          line1: 'Mutluyuz çünkü',
+          line2: "Non Stop'luyuz",
+          heart: true,
+          ctaLabel: 'Detaylı bilgi ve kayıt için;',
           logo: 'brand/logo.png',
         }}
       />

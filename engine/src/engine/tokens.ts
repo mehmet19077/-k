@@ -26,6 +26,8 @@ export const color = {
 export const font = {
   display: 'NS Display',
   text: 'NS Display',
+  /** Editorial serif (Playfair Display, OFL) for warm, classic promo posters. */
+  serif: 'NS Serif',
 } as const;
 
 /** Type scale in px for a 1080-wide frame; scaled by `unit` per format. */
