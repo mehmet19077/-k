@@ -5,6 +5,7 @@ import { computeTimeline } from './engine/scene/timeline';
 import { FPS } from './engine/timing';
 import { Campaign, campaignSchema } from './covers/Campaign';
 import { Cover, coverSchema } from './covers/Cover';
+import { SloganPoster, sloganPosterSchema } from './covers/SloganPoster';
 import { Film } from './film/Film';
 import { filmSchema, type FilmSpec } from './film/schema';
 import disiplin from './films/disiplin.json';
@@ -180,6 +181,28 @@ export const Root: React.FC = () => (
       width={FORMATS.vertical.width}
       height={FORMATS.vertical.height}
     />
+    {(
+      [
+        ['Slogan-Mutluyuz-4x5', 1350, [0.42, 0.62]],
+        ['Slogan-Mutluyuz-9x16', 1920, [0.42, 0.6]],
+      ] as const
+    ).map(([id, height, focus]) => (
+      <Still
+        key={id}
+        id={id}
+        component={SloganPoster}
+        schema={sloganPosterSchema}
+        width={1080}
+        height={height}
+        defaultProps={{
+          image: 'private/slogan/havuz_cocuklar.jpg',
+          focus: [focus[0], focus[1]] as [number, number],
+          line1: 'Mutluyuz çünkü',
+          line2: "Non Stop'luyuz",
+          logo: 'brand/logo.png',
+        }}
+      />
+    ))}
     <Composition
       id="Composer-Minimal"
       component={Film}
