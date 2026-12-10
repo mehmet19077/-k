@@ -18,7 +18,7 @@
       "id": "atlayis",
       "type": "video",
       "score": "hook",
-      "duration": 3.0,
+      "duration": 3.5,
       "src": "private/kampanya/IMG_3895.mp4",
       "from": 0.0,
       "rate": 0.5,
@@ -31,15 +31,22 @@
         {
           "src": "sfx/impact.wav",
           "at": 1.5,
-          "volume": 0.6
+          "volume": 0.45
         }
-      ]
+      ],
+      "voice": {
+        "text": "Antrenman, iki kişiyle çok daha güzel. Adana Non Stop Spor Kulübü'nde yeni kampanya: Arkadaşını getir, ikiniz de indirim kazanın! Arkadaşını getir. O kayıt olsun. İndirim hem sana, hem ona. Haftada iki gün, ayda sekiz ders. Kampanyayla ikiniz de yüzde on beş indirimi kapın. Kampanya on Aralık'tan bir Şubat'a kadar geçerli. Tek şart: arkadaşın daha önce üyemiz olmamış olsun. Bilgi ve kayıt için: [telefon]. Non Stop. Birlikte, durmadan!",
+        "at": 0.4,
+        "src": "private/kampanya/vo_full.mp3",
+        "duration": 32.99,
+        "volume": 1.0
+      }
     },
     {
       "id": "yanyana",
       "type": "video",
       "score": "movement",
-      "duration": 5.0,
+      "duration": 6.0,
       "transition": {
         "type": "zoom",
         "duration": 0.4
@@ -62,7 +69,7 @@
     {
       "id": "nasil",
       "type": "list",
-      "duration": 4.6,
+      "duration": 4.4,
       "transition": {
         "type": "whip",
         "duration": 0.35,
@@ -74,8 +81,6 @@
         "Kayıt olsun",
         "İkiniz kazanın"
       ],
-      "start": 0.5,
-      "beat": 1.2,
       "size": 84,
       "ground": "water",
       "accent": "signal",
@@ -83,30 +88,35 @@
         {
           "src": "sfx/whoosh.wav",
           "at": -0.05,
-          "volume": 0.5
+          "volume": 0.4
         },
         {
           "src": "sfx/hit.wav",
-          "at": 0.5,
-          "volume": 0.7
+          "at": 0.4,
+          "volume": 0.55
         },
         {
           "src": "sfx/hit.wav",
-          "at": 1.7,
-          "volume": 0.7
+          "at": 1.55,
+          "volume": 0.55
         },
         {
           "src": "sfx/hit.wav",
-          "at": 2.9,
-          "volume": 0.8
+          "at": 2.55,
+          "volume": 0.55
         }
+      ],
+      "times": [
+        0.4,
+        1.55,
+        2.55
       ]
     },
     {
       "id": "ders",
       "type": "video",
       "score": "movement",
-      "duration": 3.0,
+      "duration": 4.2,
       "transition": {
         "type": "whip",
         "duration": 0.35,
@@ -116,7 +126,7 @@
       "from": 1.0,
       "title": "Haftada 2 gün\nayda 8 ders",
       "titlePosition": "bottom",
-      "titleAt": 0.3,
+      "titleAt": 0.4,
       "sound": [
         {
           "src": "sfx/whoosh.wav",
@@ -128,7 +138,7 @@
     {
       "id": "indirim",
       "type": "impact",
-      "duration": 3.0,
+      "duration": 2.05,
       "transition": {
         "type": "cut",
         "duration": 0
@@ -156,18 +166,18 @@
       "id": "tarih",
       "type": "video",
       "score": "statement",
-      "duration": 5.6,
+      "duration": 7.05,
       "transition": {
         "type": "zoom",
         "duration": 0.4
       },
       "src": "private/kampanya/IMG_3890.mp4",
-      "from": 3.0,
+      "from": 1.8,
       "kicker": "Tek şart: yeni üye olması",
       "kickerSize": 32,
       "title": "10 Aralık –\n1 Şubat",
       "titlePosition": "top",
-      "titleAt": 0.35,
+      "titleAt": 0.3,
       "titleSize": 130,
       "sound": [
         {
@@ -180,7 +190,7 @@
     {
       "id": "outro",
       "type": "outro",
-      "duration": 6.5,
+      "duration": 9.4,
       "transition": {
         "type": "leak",
         "duration": 0.7
