@@ -15,6 +15,7 @@ import engellilerGunu30 from './films/engelliler-gunu-30.json';
 import engellilerGunuVideo from './films/engelliler-gunu-video.json';
 import havuz from './films/havuz.json';
 import kampanyaFilmJson from './films/kampanya-arkadasini-getir.json';
+import kampanya30Json from './films/kampanya-30.json';
 import karaAntrenman from './films/kara-antrenman.json';
 import { composeFilm } from './story/compose';
 
@@ -29,6 +30,8 @@ const disiplinFilm = filmSchema.parse(disiplin);
 const karaAntrenmanFilm = filmSchema.parse(karaAntrenman);
 const havuzFilm = filmSchema.parse(havuz);
 const kampanyaFilm = filmSchema.parse(kampanyaFilmJson);
+/** 30 s voiced campaign Reels; footage in public/private/, contact passed at render time. */
+const kampanya30Film = filmSchema.parse(kampanya30Json);
 const engellilerGunuFilm = filmSchema.parse(engellilerGunu);
 /** Club footage from public/private/ (git-ignored). */
 const engellilerGunuVideoFilm = filmSchema.parse(engellilerGunuVideo);
@@ -248,6 +251,17 @@ export const Root: React.FC = () => (
         headlinePosition: 'bottom' as const,
         headlineSize: 88,
       }}
+    />
+    <Composition
+      id="Kampanya-Reels-30"
+      component={Film}
+      schema={filmSchema}
+      defaultProps={kampanya30Film}
+      calculateMetadata={fromSpec}
+      durationInFrames={computeTimeline(kampanya30Film, FPS).totalFrames}
+      fps={FPS}
+      width={FORMATS.vertical.width}
+      height={FORMATS.vertical.height}
     />
     <Composition
       id="Composer-Minimal"

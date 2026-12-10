@@ -23,6 +23,7 @@ const NAMES: Record<string, string> = {
   EngellilerGunuVideo: 'NonStop_3Aralik_Kulup_9x16.mp4',
   EngellilerGunu30: 'NonStop_3Aralik_Kulup_30sn_9x16.mp4',
   'Kampanya-Reels': 'NonStop_Kampanya_Arkadasini_Getir_9x16.mp4',
+  'Kampanya-Reels-30': 'NonStop_Kampanya_30sn_Seslendirmeli_9x16.mp4',
 };
 
 const ids = arg('comp', 'DisiplinYetenek')!.split(',');

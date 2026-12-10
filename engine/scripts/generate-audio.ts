@@ -40,6 +40,7 @@ const films: Record<string, string> = {
   'engelliler-gunu-video-score': 'src/films/engelliler-gunu-video.json',
   'engelliler-gunu-30-score': 'src/films/engelliler-gunu-30.json',
   'kampanya-score': 'src/films/kampanya-arkadasini-getir.json',
+  'kampanya-30-score': 'src/films/kampanya-30.json',
 };
 for (const [name, file] of Object.entries(films)) {
   const film = JSON.parse(readFileSync(join(root, file), 'utf8')) as ScoreFilm;
