@@ -162,9 +162,29 @@ export const Root: React.FC = () => (
           accent: 'signal' as const,
           logo: 'brand/logo.png',
           wordmark: 'Non Stop · Spor Kulübü',
+          gridSafe: false,
         }}
       />
     ))}
+    <Still
+      id="Kapak-Kampanya-9x16"
+      component={Cover}
+      schema={coverSchema}
+      width={1080}
+      height={1920}
+      defaultProps={{
+        image: 'private/kampanya/kapak_9.0.jpg',
+        focus: [0.5, 0.5] as [number, number],
+        kicker: 'Adana · Yeni kampanya',
+        date: '%15',
+        title: 'Arkadaşını getir,\nikiniz de kazanın!',
+        accent: 'signal' as const,
+        logo: 'brand/logo.png',
+        wordmark: 'Non Stop · Spor Kulübü',
+        gridSafe: true,
+        footnote: '10 Aralık – 1 Şubat',
+      }}
+    />
     {(
       [
         ['Kampanya-Gonderi-4x5', 1080, 1350],

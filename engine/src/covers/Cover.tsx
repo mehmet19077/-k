@@ -20,6 +20,10 @@ export const coverSchema = z.object({
   accent: colorToken.default('signal'),
   logo: z.string(),
   wordmark: z.string(),
+  /** Reels cover: keep every element inside the centred 3:4 crop the profile grid shows. */
+  gridSafe: z.boolean().default(false),
+  /** Small line above the lock-up (e.g. campaign dates). */
+  footnote: z.string().optional(),
 });
 
 /**
@@ -27,12 +31,14 @@ export const coverSchema = z.object({
  * the top, the message low, the brand lock-up at the foot. Static: every
  * text is rendered in its settled pose.
  */
-export const Cover: React.FC<z.infer<typeof coverSchema>> = ({ image, focus, date, kicker, title, accent, logo, wordmark }) => {
+export const Cover: React.FC<z.infer<typeof coverSchema>> = ({ image, focus, date, kicker, title, accent, logo, wordmark, gridSafe, footnote }) => {
   const L = useLayout();
   const { unit, w, h, portrait } = L;
   const tall = h / w > 1.5;
   const settled = -10;
   const logoSize = tall ? 120 : 96;
+  // The profile grid crops a 9:16 cover to its centred 3:4 window (1080x1440 of 1920).
+  const gridTop = gridSafe && tall ? (h - (L.w * 4) / 3) / 2 : 0;
   return (
     <AbsoluteFill style={{ background: color.void }}>
       <Img
@@ -52,18 +58,39 @@ export const Cover: React.FC<z.infer<typeof coverSchema>> = ({ image, focus, dat
         }}
       />
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)' }} />
-      <div style={L.at(L.margin, h * (tall ? 0.065 : 0.06), L.measure)}>
+      <div style={L.at(L.margin, gridTop ? gridTop + 40 : h * (tall ? 0.065 : 0.06), L.measure)}>
         {kicker ? <Text text={kicker} size={tall ? 36 : 32} weight={700} tracking="wide" color={color.ice} at={settled} upper /> : null}
         <div style={{ height: 10 * unit }} />
         {date ? <Text text={date} size={tall ? 190 : 150} weight={800} tracking="tight" color={color[accent]} at={settled} upper lineHeight={0.95} /> : null}
+        {gridTop ? (
+          <div style={{ marginTop: 16 * unit }}>
+            <Text text={title} size={96} at={settled} lineHeight={1.02} />
+          </div>
+        ) : null}
       </div>
+      {gridTop ? null : (
       <div style={L.at(L.margin, h * (tall ? 0.68 : 0.705), L.measure)}>
         <Text text={title} size={tall ? 124 : 90} at={settled} lineHeight={1.02} />
         <div style={{ marginTop: (tall ? 34 : 24) * unit, width: 160 * unit, height: 8 * unit, background: color[accent] }} />
       </div>
+      )}
+      {footnote ? (
+        <div
+          style={{
+            ...L.at(L.margin, h - (gridTop ? gridTop + 40 : portrait ? 60 : 50) - logoSize - 70),
+            fontFamily: 'NS Display',
+            fontWeight: 800,
+            fontSize: (tall ? 44 : 38) * unit,
+            color: color.ice,
+            textShadow: '0 4px 18px rgba(0,0,0,0.5)',
+          }}
+        >
+          {footnote}
+        </div>
+      ) : null}
       <div
         style={{
-          ...L.at(L.margin, h - (portrait ? 60 : 50) - logoSize),
+          ...L.at(L.margin, h - (gridTop ? gridTop + 40 : portrait ? 60 : 50) - logoSize),
           display: 'flex',
           alignItems: 'center',
           gap: 22 * unit,
