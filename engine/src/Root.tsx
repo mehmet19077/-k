@@ -5,6 +5,7 @@ import { computeTimeline } from './engine/scene/timeline';
 import { FPS } from './engine/timing';
 import { Campaign, campaignSchema } from './covers/Campaign';
 import { Cover, coverSchema } from './covers/Cover';
+import { Highlight, highlightSchema } from './covers/Highlight';
 import { PhotoPromo, photoPromoSchema } from './covers/PhotoPromo';
 import { SloganPoster, sloganPosterSchema } from './covers/SloganPoster';
 import { Film } from './film/Film';
@@ -285,6 +286,7 @@ export const Root: React.FC = () => (
       width={FORMATS.vertical.width}
       height={FORMATS.vertical.height}
     />
+    <Still id="OneCikan-Kara" component={Highlight} schema={highlightSchema} width={1080} height={1920} defaultProps={{ icon: 'kara' as const }} />
     <Composition
       id="Composer-Minimal"
       component={Film}
