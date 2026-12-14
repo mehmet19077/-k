@@ -22,6 +22,8 @@ export const photoPromoSchema = z.object({
   photoHeight: z.number().min(0.4).max(1).default(1),
   headlinePosition: z.enum(['top', 'bottom']).default('top'),
   headlineSize: z.number().optional(),
+  /** Extra navy shade over the top of the photo (0..1), to quiet busy backgrounds. */
+  topShade: z.number().min(0).max(1).default(0),
 });
 
 /** Generic chat-bubble phone icon (not a third-party logo). */
@@ -40,7 +42,7 @@ const ChatPhone: React.FC<{ size: number }> = ({ size }) => (
  * blue grade, a two-line serif headline with the second line in a navy
  * highlight box, a slim contact band and the club badge at the foot.
  */
-export const PhotoPromo: React.FC<z.infer<typeof photoPromoSchema>> = ({ image, focus, line1, line2, heart, ctaLabel, phone, logo, photoHeight, headlinePosition, headlineSize }) => {
+export const PhotoPromo: React.FC<z.infer<typeof photoPromoSchema>> = ({ image, focus, line1, line2, heart, ctaLabel, phone, logo, photoHeight, headlinePosition, headlineSize, topShade }) => {
   const L = useLayout();
   const { unit, h } = L;
   const u = (n: number) => n * unit;
@@ -63,6 +65,9 @@ export const PhotoPromo: React.FC<z.infer<typeof photoPromoSchema>> = ({ image, 
         }}
       />
 
+      {topShade > 0 ? (
+        <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(11,26,61,${topShade}) 0%, rgba(11,26,61,${topShade * 0.85}) 22%, rgba(11,26,61,0) 40%)` }} />
+      ) : null}
       {photoHeight < 1 ? (
         <div
           style={{

@@ -250,6 +250,7 @@ export const Root: React.FC = () => (
           logo: 'brand/logo.png',
           photoHeight: 1,
           headlinePosition: 'top' as const,
+          topShade: 0,
         }}
       />
     ))}
@@ -270,6 +271,7 @@ export const Root: React.FC = () => (
         photoHeight: 0.8,
         headlinePosition: 'bottom' as const,
         headlineSize: 88,
+        topShade: 0,
       }}
     />
     <Composition
