@@ -1,0 +1,94 @@
+{
+  "title": "3 Aralık Dünya Engelliler Günü",
+  "mode": "emotional",
+  "style": "dark-cinematic-sports-editorial",
+  "music": {
+    "src": "audio/engelliler-gunu-score.wav",
+    "volume": 0.85,
+    "fadeIn": 0.4,
+    "fadeOut": 1.0
+  },
+  "finish": {
+    "grain": 0.08,
+    "vignette": 0.62
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "ground": "water",
+      "duration": 5.4,
+      "kicker": "Dünya Engelliler Günü",
+      "title": "Su, kimseyi\nayırmaz.",
+      "voice": {
+        "text": "Su, kimseyi ayırmaz.",
+        "at": 2.0
+      },
+      "sound": [
+        {
+          "src": "sfx/glint.wav",
+          "at": 0.25,
+          "volume": 0.5
+        }
+      ],
+      "date": "3 Aralık",
+      "accent": "signal"
+    },
+    {
+      "id": "kulvar",
+      "type": "movement",
+      "duration": 5.6,
+      "transition": {
+        "type": "dissolve",
+        "duration": 0.8
+      },
+      "kicker": "Non Stop Spor Kulübü",
+      "lines": [
+        "Herkes için",
+        "aynı kulvar."
+      ],
+      "speed": 2.6,
+      "voice": {
+        "text": "Herkes için, aynı kulvar.",
+        "at": 0.6
+      },
+      "sound": [
+        {
+          "src": "sfx/shimmer.wav",
+          "at": 1.3,
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "duration": 5.7,
+      "transition": {
+        "type": "leak",
+        "duration": 0.9
+      },
+      "logo": "brand/logo.png",
+      "logoSize": 540,
+      "wordmark": "Non Stop · Spor Kulübü",
+      "tagline": "Birlikte. Durmadan.",
+      "fadeOut": 0.9,
+      "voice": {
+        "text": "Non Stop Spor Kulübü. Birlikte, durmadan.",
+        "at": 0.9
+      },
+      "sound": [
+        {
+          "src": "sfx/sub.wav",
+          "at": 0.25,
+          "volume": 0.6
+        },
+        {
+          "src": "sfx/shimmer.wav",
+          "at": 1.6,
+          "volume": 0.4
+        }
+      ]
+    }
+  ]
+}
