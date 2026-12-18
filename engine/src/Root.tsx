@@ -5,6 +5,7 @@ import { computeTimeline } from './engine/scene/timeline';
 import { FPS } from './engine/timing';
 import { Campaign, campaignSchema } from './covers/Campaign';
 import { Cover, coverSchema } from './covers/Cover';
+import { ElitePoster, elitePosterSchema } from './covers/ElitePoster';
 import { EventPoster, eventPosterSchema } from './covers/EventPoster';
 import { Highlight, highlightSchema } from './covers/Highlight';
 import { PhotoPromo, photoPromoSchema } from './covers/PhotoPromo';
@@ -303,6 +304,25 @@ export const Root: React.FC = () => (
         valueLabel: 'Eleme yüzüşüne\nhazırlık programı',
         tagline: "Asya'dan Avrupa'ya,\nilk kulaç burada.",
         ctaLabel: 'Detaylı bilgi ve kayıt için;',
+        logo: 'brand/logo.png',
+      }}
+    />
+    <Still
+      id="Etkinlik-Bogazici-Elit-4x5"
+      component={ElitePoster}
+      schema={elitePosterSchema}
+      width={1080}
+      height={1350}
+      defaultProps={{
+        image: 'private/slogan/bogaz_madalya.jpg',
+        size: [1206, 526] as [number, number],
+        eyebrow: 'Boğaziçi Kıtalararası Yüzme Yarışı · 2027',
+        year: '',
+        headline: 'Elemelere\nbizimle hazırlanın.',
+        value: '800',
+        unit: 'Metre',
+        valueLabel: 'Eleme yüzüşü hazırlık programı',
+        signature: 'Non Stop Spor Kulübü · Adana',
         logo: 'brand/logo.png',
       }}
     />
