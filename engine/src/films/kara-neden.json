@@ -1,0 +1,259 @@
+{
+  "title": "Kara antrenmanı — neden yapıyoruz? (Reels)",
+  "mode": "sports",
+  "style": "dark-cinematic-sports-editorial",
+  "scoreStyle": "pulse",
+  "music": {
+    "src": "audio/kara-neden-score.wav",
+    "volume": 0.85,
+    "fadeIn": 0.2,
+    "fadeOut": 1.0
+  },
+  "finish": {
+    "grain": 0.05,
+    "vignette": 0.5
+  },
+  "scenes": [
+    {
+      "id": "kanca",
+      "type": "hook",
+      "ground": "mat",
+      "duration": 3.0,
+      "kicker": "Non Stop · kara antrenmanı",
+      "title": "Suda hız,\nkarada başlar.",
+      "sound": [
+        {
+          "src": "sfx/glint.wav",
+          "at": 0.2,
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "id": "giris",
+      "type": "video",
+      "score": "movement",
+      "duration": 3.8,
+      "transition": {
+        "type": "zoom",
+        "duration": 0.4
+      },
+      "src": "private/kara2/IMG_4014.mp4",
+      "from": 0.5,
+      "title": "Yüzmenin bir de\nkara ayağı var.",
+      "titlePosition": "top",
+      "titleAt": 0.3,
+      "titleSize": 96,
+      "sound": [
+        {
+          "src": "sfx/whoosh.wav",
+          "at": -0.1,
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "id": "sicrama",
+      "type": "video",
+      "score": "movement",
+      "duration": 3.6,
+      "transition": {
+        "type": "whip",
+        "duration": 0.35,
+        "direction": "up"
+      },
+      "src": "private/kara2/IMG_4013.mp4",
+      "from": 2.8,
+      "kicker": "01 · Engel sıçraması",
+      "kickerSize": 34,
+      "title": "Patlayıcı\nbacak gücü",
+      "titlePosition": "top",
+      "titleAt": 0.35,
+      "titleSize": 104,
+      "sound": [
+        {
+          "src": "sfx/whoosh.wav",
+          "at": -0.1,
+          "volume": 0.5
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 0.3,
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "emekleme",
+      "type": "video",
+      "score": "movement",
+      "duration": 3.6,
+      "transition": {
+        "type": "zoom",
+        "duration": 0.4
+      },
+      "src": "private/kara2/IMG_4015.mp4",
+      "from": 5.3,
+      "kicker": "02 · Engel altı geçiş",
+      "kickerSize": 34,
+      "title": "Güçlü gövde\nve omuzlar",
+      "titlePosition": "top",
+      "titleAt": 0.35,
+      "titleSize": 104,
+      "sound": [
+        {
+          "src": "sfx/whoosh.wav",
+          "at": -0.1,
+          "volume": 0.5
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 0.3,
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "denge",
+      "type": "video",
+      "score": "movement",
+      "duration": 3.8,
+      "transition": {
+        "type": "whip",
+        "duration": 0.35,
+        "direction": "left"
+      },
+      "src": "private/kara2/IMG_4019.mp4",
+      "from": 9.0,
+      "kicker": "03 · Denge yürüyüşü",
+      "kickerSize": 34,
+      "title": "Suda düzgün\nvücut pozisyonu",
+      "titlePosition": "top",
+      "titleAt": 0.35,
+      "titleSize": 104,
+      "sound": [
+        {
+          "src": "sfx/whoosh.wav",
+          "at": -0.1,
+          "volume": 0.5
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 0.3,
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "balon",
+      "type": "video",
+      "score": "movement",
+      "duration": 3.6,
+      "transition": {
+        "type": "zoom",
+        "duration": 0.4
+      },
+      "src": "private/kara2/IMG_4016.mp4",
+      "from": 8.0,
+      "kicker": "04 · Balon & huniler",
+      "kickerSize": 34,
+      "title": "Koordinasyon\nve refleks",
+      "titlePosition": "top",
+      "titleAt": 0.35,
+      "titleSize": 104,
+      "sound": [
+        {
+          "src": "sfx/whoosh.wav",
+          "at": -0.1,
+          "volume": 0.5
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 0.3,
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "cember",
+      "type": "video",
+      "score": "movement",
+      "duration": 3.6,
+      "transition": {
+        "type": "whip",
+        "duration": 0.35,
+        "direction": "up"
+      },
+      "src": "private/kara2/IMG_4018.mp4",
+      "from": 2.8,
+      "kicker": "05 · Çember sıçrama",
+      "kickerSize": 34,
+      "title": "Ritim ve\nçeviklik",
+      "titlePosition": "top",
+      "titleAt": 0.35,
+      "titleSize": 104,
+      "sound": [
+        {
+          "src": "sfx/whoosh.wav",
+          "at": -0.1,
+          "volume": 0.5
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 0.3,
+          "volume": 0.45
+        }
+      ]
+    },
+    {
+      "id": "sonuc",
+      "type": "video",
+      "score": "impact",
+      "duration": 3.6,
+      "transition": {
+        "type": "zoom",
+        "duration": 0.4
+      },
+      "src": "private/kara2/IMG_4017.mp4",
+      "from": 3.6,
+      "hit": 0.2,
+      "title": "Karada güçlen,\nsuda fark yarat.",
+      "titlePosition": "top",
+      "titleAt": 0.35,
+      "titleSize": 104,
+      "sound": [
+        {
+          "src": "sfx/impact.wav",
+          "at": 0.2,
+          "volume": 0.6
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "duration": 4.2,
+      "transition": {
+        "type": "leak",
+        "duration": 0.7
+      },
+      "logo": "brand/logo.png",
+      "logoSize": 520,
+      "wordmark": "Non Stop · Spor Kulübü",
+      "tagline": "Birlikte. Durmadan.",
+      "fadeOut": 0.8,
+      "sound": [
+        {
+          "src": "sfx/sub.wav",
+          "at": 0.2,
+          "volume": 0.6
+        },
+        {
+          "src": "sfx/shimmer.wav",
+          "at": 1.5,
+          "volume": 0.35
+        }
+      ]
+    }
+  ]
+}

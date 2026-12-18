@@ -20,6 +20,7 @@ import engellilerGunuVideo from './films/engelliler-gunu-video.json';
 import havuz from './films/havuz.json';
 import kampanyaFilmJson from './films/kampanya-arkadasini-getir.json';
 import kampanya30Json from './films/kampanya-30.json';
+import karaNedenJson from './films/kara-neden.json';
 import karaAntrenman from './films/kara-antrenman.json';
 import { composeFilm } from './story/compose';
 
@@ -36,6 +37,7 @@ const havuzFilm = filmSchema.parse(havuz);
 const kampanyaFilm = filmSchema.parse(kampanyaFilmJson);
 /** 30 s voiced campaign Reels; footage in public/private/, contact passed at render time. */
 const kampanya30Film = filmSchema.parse(kampanya30Json);
+const karaNedenFilm = filmSchema.parse(karaNedenJson);
 const engellilerGunuFilm = filmSchema.parse(engellilerGunu);
 /** Club footage from public/private/ (git-ignored). */
 const engellilerGunuVideoFilm = filmSchema.parse(engellilerGunuVideo);
@@ -334,6 +336,17 @@ export const Root: React.FC = () => (
       width={1080}
       height={1350}
       defaultProps={{"image": "private/slogan/bogaz_bayrak.jpg", "focus": [0.5, 0.62] as [number, number], "eyebrow": "Boğaziçi Kıtalararası Yüzme Yarışı", "headline1": "2027 elemelerine", "headline2": "bizimle hazırlanın!", "routeLeft": "AVRUPA", "routeRight": "ASYA", "routeLabel": "İki kıta · tek yarış", "value": "800 M", "valueLabel": "Eleme\nyüzüşü", "ctaLabel": "Bilgi ve kayıt"}}
+    />
+    <Composition
+      id="Kara-Neden-Reels"
+      component={Film}
+      schema={filmSchema}
+      defaultProps={karaNedenFilm}
+      calculateMetadata={fromSpec}
+      durationInFrames={computeTimeline(karaNedenFilm, FPS).totalFrames}
+      fps={FPS}
+      width={FORMATS.vertical.width}
+      height={FORMATS.vertical.height}
     />
     <Composition
       id="Composer-Minimal"
