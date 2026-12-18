@@ -7,6 +7,7 @@ import { Campaign, campaignSchema } from './covers/Campaign';
 import { Cover, coverSchema } from './covers/Cover';
 import { ElitePoster, elitePosterSchema } from './covers/ElitePoster';
 import { EventPoster, eventPosterSchema } from './covers/EventPoster';
+import { LightEventPoster, lightEventPosterSchema } from './covers/LightEventPoster';
 import { Highlight, highlightSchema } from './covers/Highlight';
 import { PhotoPromo, photoPromoSchema } from './covers/PhotoPromo';
 import { SloganPoster, sloganPosterSchema } from './covers/SloganPoster';
@@ -325,6 +326,14 @@ export const Root: React.FC = () => (
         signature: 'Non Stop Spor Kulübü · Adana',
         logo: 'brand/logo.png',
       }}
+    />
+    <Still
+      id="Etkinlik-Bogazici-Acik-4x5"
+      component={LightEventPoster}
+      schema={lightEventPosterSchema}
+      width={1080}
+      height={1350}
+      defaultProps={{"image": "private/slogan/bogaz_bayrak.jpg", "focus": [0.5, 0.62] as [number, number], "eyebrow": "Boğaziçi Kıtalararası Yüzme Yarışı", "headline1": "2027 elemelerine", "headline2": "bizimle hazırlanın!", "routeLeft": "AVRUPA", "routeRight": "ASYA", "routeLabel": "İki kıta · tek yarış", "value": "800 M", "valueLabel": "Eleme\nyüzüşü", "ctaLabel": "Bilgi ve kayıt"}}
     />
     <Composition
       id="Composer-Minimal"
