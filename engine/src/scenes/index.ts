@@ -1,6 +1,8 @@
 import type React from 'react';
 import { z } from 'zod';
 import { EditorialScene, editorialSchema } from './EditorialScene';
+import { EndSlamScene, endSlamSchema } from './EndSlamScene';
+import { MontageHookScene, montageHookSchema } from './MontageHookScene';
 import { HookScene, hookSchema } from './HookScene';
 import { ImpactScene, impactSchema } from './ImpactScene';
 import { ListScene, listSchema } from './ListScene';
@@ -21,6 +23,8 @@ export const sceneSchema = z.discriminatedUnion('type', [
   listSchema,
   photoSchema,
   videoSchema,
+  montageHookSchema,
+  endSlamSchema,
 ]);
 export type SceneSpec = z.infer<typeof sceneSchema>;
 export type SceneType = SceneSpec['type'];
@@ -36,4 +40,6 @@ export const SCENES: Record<SceneType, AnyScene> = {
   list: ListScene as AnyScene,
   photo: PhotoScene as AnyScene,
   video: VideoScene as AnyScene,
+  montage: MontageHookScene as AnyScene,
+  endslam: EndSlamScene as AnyScene,
 };

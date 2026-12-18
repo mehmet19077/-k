@@ -16,26 +16,94 @@
   "scenes": [
     {
       "id": "kanca",
-      "type": "hook",
-      "ground": "mat",
+      "type": "montage",
+      "score": "impact",
+      "hit": 0.3,
       "duration": 2.65,
-      "kicker": "Non Stop · kara antrenmanı",
-      "title": "Suda hız,\nkarada başlar.",
-      "sound": [
+      "clips": [
         {
-          "src": "sfx/glint.wav",
-          "at": 0.1,
-          "volume": 0.35
+          "src": "private/kara2/IMG_4013.mp4",
+          "from": 3.3
+        },
+        {
+          "src": "private/kara2/IMG_4015.mp4",
+          "from": 6.8
+        },
+        {
+          "src": "private/kara2/IMG_4019.mp4",
+          "from": 4.3
+        },
+        {
+          "src": "private/kara2/IMG_4017.mp4",
+          "from": 10.9
+        },
+        {
+          "src": "private/kara2/IMG_4018.mp4",
+          "from": 3.4
+        },
+        {
+          "src": "private/kara2/IMG_4014.mp4",
+          "from": 3.8
         }
       ],
-      "titleAt": 0.3,
+      "cut": 0.42,
+      "lines": [
+        {
+          "text": "Suda hız,",
+          "at": 0.3,
+          "accent": false
+        },
+        {
+          "text": "Karada",
+          "at": 1.24,
+          "accent": true
+        },
+        {
+          "text": "başlar.",
+          "at": 1.66,
+          "accent": true
+        }
+      ],
+      "size": 150,
       "voice": {
         "text": "Suda hız, karada başlar. … Non Stop. Birlikte, durmadan!",
         "at": 0.3,
         "src": "private/kara2/vo_kara.mp3",
         "duration": 30.59,
         "volume": 1.0
-      }
+      },
+      "sound": [
+        {
+          "src": "sfx/impact.wav",
+          "at": 0.3,
+          "volume": 0.55
+        },
+        {
+          "src": "sfx/impact.wav",
+          "at": 1.24,
+          "volume": 0.7
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 0.42,
+          "volume": 0.25
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 0.84,
+          "volume": 0.25
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 2.1,
+          "volume": 0.25
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 1.66,
+          "volume": 0.55
+        }
+      ]
     },
     {
       "id": "giris",
@@ -217,7 +285,7 @@
       "id": "sonuc",
       "type": "video",
       "score": "impact",
-      "duration": 3.2,
+      "duration": 2.8,
       "transition": {
         "type": "zoom",
         "duration": 0.4
@@ -239,27 +307,48 @@
     },
     {
       "id": "outro",
-      "type": "outro",
+      "type": "endslam",
+      "score": "outro",
       "duration": 3.7,
       "transition": {
-        "type": "leak",
-        "duration": 0.7
+        "type": "flash",
+        "duration": 0.3
       },
       "logo": "brand/logo.png",
-      "logoSize": 520,
-      "wordmark": "Non Stop · Spor Kulübü",
-      "tagline": "Birlikte. Durmadan.",
-      "fadeOut": 0.8,
+      "hit": 0.2,
+      "words": [
+        {
+          "text": "Birlikte.",
+          "at": 1.1,
+          "accent": false
+        },
+        {
+          "text": "Durmadan.",
+          "at": 1.68,
+          "accent": true
+        }
+      ],
+      "fadeOut": 0.5,
       "sound": [
         {
-          "src": "sfx/sub.wav",
-          "at": 0.2,
-          "volume": 0.6
+          "src": "sfx/impact.wav",
+          "at": 0.42,
+          "volume": 0.7
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 1.1,
+          "volume": 0.45
+        },
+        {
+          "src": "sfx/hit.wav",
+          "at": 1.68,
+          "volume": 0.55
         },
         {
           "src": "sfx/shimmer.wav",
-          "at": 1.5,
-          "volume": 0.35
+          "at": 1.9,
+          "volume": 0.3
         }
       ]
     }
