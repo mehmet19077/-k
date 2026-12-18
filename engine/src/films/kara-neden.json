@@ -18,22 +18,30 @@
       "id": "kanca",
       "type": "hook",
       "ground": "mat",
-      "duration": 3.0,
+      "duration": 2.65,
       "kicker": "Non Stop · kara antrenmanı",
       "title": "Suda hız,\nkarada başlar.",
       "sound": [
         {
           "src": "sfx/glint.wav",
-          "at": 0.2,
-          "volume": 0.4
+          "at": 0.1,
+          "volume": 0.35
         }
-      ]
+      ],
+      "titleAt": 0.3,
+      "voice": {
+        "text": "Suda hız, karada başlar. … Non Stop. Birlikte, durmadan!",
+        "at": 0.3,
+        "src": "private/kara2/vo_kara.mp3",
+        "duration": 30.59,
+        "volume": 1.0
+      }
     },
     {
       "id": "giris",
       "type": "video",
       "score": "movement",
-      "duration": 3.8,
+      "duration": 4.05,
       "transition": {
         "type": "zoom",
         "duration": 0.4
@@ -56,7 +64,7 @@
       "id": "sicrama",
       "type": "video",
       "score": "movement",
-      "duration": 3.6,
+      "duration": 4.65,
       "transition": {
         "type": "whip",
         "duration": 0.35,
@@ -74,12 +82,12 @@
         {
           "src": "sfx/whoosh.wav",
           "at": -0.1,
-          "volume": 0.5
+          "volume": 0.35
         },
         {
           "src": "sfx/hit.wav",
           "at": 0.3,
-          "volume": 0.45
+          "volume": 0.3
         }
       ]
     },
@@ -87,7 +95,7 @@
       "id": "emekleme",
       "type": "video",
       "score": "movement",
-      "duration": 3.6,
+      "duration": 4.0,
       "transition": {
         "type": "zoom",
         "duration": 0.4
@@ -104,12 +112,12 @@
         {
           "src": "sfx/whoosh.wav",
           "at": -0.1,
-          "volume": 0.5
+          "volume": 0.35
         },
         {
           "src": "sfx/hit.wav",
           "at": 0.3,
-          "volume": 0.45
+          "volume": 0.3
         }
       ]
     },
@@ -117,7 +125,7 @@
       "id": "denge",
       "type": "video",
       "score": "movement",
-      "duration": 3.8,
+      "duration": 6.25,
       "transition": {
         "type": "whip",
         "duration": 0.35,
@@ -135,12 +143,12 @@
         {
           "src": "sfx/whoosh.wav",
           "at": -0.1,
-          "volume": 0.5
+          "volume": 0.35
         },
         {
           "src": "sfx/hit.wav",
           "at": 0.3,
-          "volume": 0.45
+          "volume": 0.3
         }
       ]
     },
@@ -148,13 +156,13 @@
       "id": "balon",
       "type": "video",
       "score": "movement",
-      "duration": 3.8,
+      "duration": 3.4,
       "transition": {
         "type": "zoom",
         "duration": 0.4
       },
       "src": "private/kara2/IMG_4017.mp4",
-      "from": 8.5,
+      "from": 8.7,
       "kicker": "04 · Balonla refleks",
       "kickerSize": 34,
       "title": "Refleks\nve dikkat",
@@ -165,12 +173,12 @@
         {
           "src": "sfx/whoosh.wav",
           "at": -0.1,
-          "volume": 0.5
+          "volume": 0.35
         },
         {
           "src": "sfx/hit.wav",
           "at": 0.3,
-          "volume": 0.45
+          "volume": 0.3
         }
       ]
     },
@@ -178,7 +186,7 @@
       "id": "cember",
       "type": "video",
       "score": "movement",
-      "duration": 3.6,
+      "duration": 3.35,
       "transition": {
         "type": "whip",
         "duration": 0.35,
@@ -196,12 +204,12 @@
         {
           "src": "sfx/whoosh.wav",
           "at": -0.1,
-          "volume": 0.5
+          "volume": 0.35
         },
         {
           "src": "sfx/hit.wav",
           "at": 0.3,
-          "volume": 0.45
+          "volume": 0.3
         }
       ]
     },
@@ -209,7 +217,7 @@
       "id": "sonuc",
       "type": "video",
       "score": "impact",
-      "duration": 3.6,
+      "duration": 3.2,
       "transition": {
         "type": "zoom",
         "duration": 0.4
@@ -225,14 +233,14 @@
         {
           "src": "sfx/impact.wav",
           "at": 0.2,
-          "volume": 0.6
+          "volume": 0.4
         }
       ]
     },
     {
       "id": "outro",
       "type": "outro",
-      "duration": 4.2,
+      "duration": 3.7,
       "transition": {
         "type": "leak",
         "duration": 0.7
