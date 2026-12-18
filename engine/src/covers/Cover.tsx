@@ -24,6 +24,8 @@ export const coverSchema = z.object({
   gridSafe: z.boolean().default(false),
   /** Small line above the lock-up (e.g. campaign dates). */
   footnote: z.string().optional(),
+  /** light: keep the photo bright, shade only behind the text. */
+  tone: z.enum(['dark', 'light']).default('dark'),
 });
 
 /**
@@ -31,7 +33,7 @@ export const coverSchema = z.object({
  * the top, the message low, the brand lock-up at the foot. Static: every
  * text is rendered in its settled pose.
  */
-export const Cover: React.FC<z.infer<typeof coverSchema>> = ({ image, focus, date, kicker, title, accent, logo, wordmark, gridSafe, footnote }) => {
+export const Cover: React.FC<z.infer<typeof coverSchema>> = ({ image, focus, date, kicker, title, accent, logo, wordmark, gridSafe, footnote, tone }) => {
   const L = useLayout();
   const { unit, w, h, portrait } = L;
   const tall = h / w > 1.5;
@@ -48,16 +50,27 @@ export const Cover: React.FC<z.infer<typeof coverSchema>> = ({ image, focus, dat
           height: '100%',
           objectFit: 'cover',
           objectPosition: `${focus[0] * 100}% ${focus[1] * 100}%`,
-          filter: 'contrast(1.12) saturate(0.9) brightness(0.92)',
+          filter: tone === 'light' ? 'contrast(1.06) saturate(1.12) brightness(1.06)' : 'contrast(1.12) saturate(0.9) brightness(0.92)',
         }}
       />
-      <AbsoluteFill style={{ background: 'rgba(11,26,61,0.22)', mixBlendMode: 'multiply' }} />
-      <AbsoluteFill
-        style={{
-          background: `linear-gradient(180deg, rgba(4,6,11,0.92) 0%, rgba(4,6,11,0.55) ${tall ? 18 : 22}%, rgba(4,6,11,0) ${tall ? 34 : 40}%, rgba(4,6,11,0) ${tall ? 52 : 46}%, rgba(4,6,11,0.8) ${tall ? 74 : 72}%, rgba(4,6,11,0.95) 100%)`,
-        }}
-      />
-      <AbsoluteFill style={{ background: 'radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)' }} />
+      {tone === 'light' ? (
+        <AbsoluteFill
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(11,26,61,0.72) 0%, rgba(11,26,61,0.45) 24%, rgba(11,26,61,0) 36%, rgba(11,26,61,0) 66%, rgba(11,26,61,0.55) 80%, rgba(11,26,61,0.75) 100%)',
+          }}
+        />
+      ) : (
+        <>
+          <AbsoluteFill style={{ background: 'rgba(11,26,61,0.22)', mixBlendMode: 'multiply' }} />
+          <AbsoluteFill
+            style={{
+              background: `linear-gradient(180deg, rgba(4,6,11,0.92) 0%, rgba(4,6,11,0.55) ${tall ? 18 : 22}%, rgba(4,6,11,0) ${tall ? 34 : 40}%, rgba(4,6,11,0) ${tall ? 52 : 46}%, rgba(4,6,11,0.8) ${tall ? 74 : 72}%, rgba(4,6,11,0.95) 100%)`,
+            }}
+          />
+          <AbsoluteFill style={{ background: 'radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)' }} />
+        </>
+      )}
       <div style={L.at(L.margin, gridTop ? gridTop + 40 : h * (tall ? 0.065 : 0.06), L.measure)}>
         {kicker ? <Text text={kicker} size={tall ? 36 : 32} weight={700} tracking="wide" color={color.ice} at={settled} upper /> : null}
         <div style={{ height: 10 * unit }} />

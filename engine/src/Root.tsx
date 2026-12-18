@@ -169,6 +169,7 @@ export const Root: React.FC = () => (
           logo: 'brand/logo.png',
           wordmark: 'Non Stop · Spor Kulübü',
           gridSafe: false,
+          tone: 'dark' as const,
         }}
       />
     ))}
@@ -189,6 +190,7 @@ export const Root: React.FC = () => (
         wordmark: 'Non Stop · Spor Kulübü',
         gridSafe: true,
         footnote: '10 Aralık – 1 Şubat',
+        tone: 'dark' as const,
       }}
     />
     {(
@@ -347,6 +349,25 @@ export const Root: React.FC = () => (
       fps={FPS}
       width={FORMATS.vertical.width}
       height={FORMATS.vertical.height}
+    />
+    <Still
+      id="Kapak-Kara-Neden-9x16"
+      component={Cover}
+      schema={coverSchema}
+      width={1080}
+      height={1920}
+      defaultProps={{
+        image: 'private/kara2/kapakb_11.9.jpg',
+        focus: [0.5, 0.5] as [number, number],
+        kicker: 'Non Stop · kara antrenmanı',
+        title: 'Suda hız,\nkarada başlar.',
+        accent: 'signal' as const,
+        logo: 'brand/logo.png',
+        wordmark: 'Non Stop · Spor Kulübü',
+        gridSafe: true,
+        footnote: '5 drill · 5 kazanım',
+        tone: 'light' as const,
+      }}
     />
     <Composition
       id="Composer-Minimal"
