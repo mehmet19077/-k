@@ -5,6 +5,7 @@ import { computeTimeline } from './engine/scene/timeline';
 import { FPS } from './engine/timing';
 import { Campaign, campaignSchema } from './covers/Campaign';
 import { Cover, coverSchema } from './covers/Cover';
+import { EventPoster, eventPosterSchema } from './covers/EventPoster';
 import { Highlight, highlightSchema } from './covers/Highlight';
 import { PhotoPromo, photoPromoSchema } from './covers/PhotoPromo';
 import { SloganPoster, sloganPosterSchema } from './covers/SloganPoster';
@@ -287,6 +288,24 @@ export const Root: React.FC = () => (
       height={FORMATS.vertical.height}
     />
     <Still id="OneCikan-Kara" component={Highlight} schema={highlightSchema} width={1080} height={1920} defaultProps={{ icon: 'kara' as const }} />
+    <Still
+      id="Etkinlik-Bogazici-4x5"
+      component={EventPoster}
+      schema={eventPosterSchema}
+      width={1080}
+      height={1350}
+      defaultProps={{
+        image: 'private/slogan/bogaz_madalya.jpg',
+        size: [1206, 526] as [number, number],
+        kicker: 'Boğaziçi Kıtalararası Yüzme Yarışı',
+        headline: '2027 elemelerine\nbizimle hazırlanın!',
+        value: ['800', 'M'] as [string, string],
+        valueLabel: 'Eleme yüzüşüne\nhazırlık programı',
+        tagline: "Asya'dan Avrupa'ya,\nilk kulaç burada.",
+        ctaLabel: 'Detaylı bilgi ve kayıt için;',
+        logo: 'brand/logo.png',
+      }}
+    />
     <Composition
       id="Composer-Minimal"
       component={Film}
